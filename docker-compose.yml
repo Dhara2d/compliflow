@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: compliflow_db
+    ports:
+      - '27017:27017'
+    volumes:
+      - compliflow_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: compliflow_api
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongodb:27017/compliflow
+      - JWT_SECRET=super_secret_dev_key
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: compliflow_ui
+    ports:
+      - '80:80'
+    depends_on:
+      - backend
+
+volumes:
+  compliflow_data:

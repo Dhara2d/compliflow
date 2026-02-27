@@ -1,0 +1,484 @@
+{
+    "info": {
+        "_postman_id": "eb3d38bd-06ea-4e0b-93a2-42337f5a85da",
+        "name": "Compliflow API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "40917213"
+    },
+    "item": [
+        {
+            "name": "Auth - Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"email\":\"admin@acmecorp.com\", \"password\":\"password123\"}"
+                },
+                "url": {
+                    "raw": "http://localhost:4000/auth/login",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "auth",
+                        "login"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Auth - Get Profile",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/profile",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "profile"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Issues - Get SLA Stats",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/issues/sla/stats",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "issues",
+                        "sla",
+                        "stats"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Issues - Get All",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/issues",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "issues"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Issues - Get By ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/issues/:id",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "issues",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Issues - Create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"title\": \"New Issue\",\n  \"description\": \"Description\",\n  \"workflowState\": \"<state_id>\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:4000/issues",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "issues"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Issues - Update",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"title\": \"Updated Issue\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:4000/issues/:id",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "issues",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Issues - Delete",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/issues/:id",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "issues",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Workflows - Get All States",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/workflows/states",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "workflows",
+                        "states"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Workflows - Create State",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"New State\",\n  \"isInitial\": false,\n  \"isFinal\": true\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:4000/workflows/states",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "workflows",
+                        "states"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Workflows - Get All Transitions",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/workflows/transitions",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "workflows",
+                        "transitions"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Workflows - Create Transition",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"fromState\": \"<state_id>\",\n  \"toState\": \"<state_id>\",\n  \"allowedRoles\": [\"<role_id>\"]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:4000/workflows/transitions",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "workflows",
+                        "transitions"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Workflows - Get Available Transitions",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/workflows/available/:stateId",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "workflows",
+                        "available",
+                        ":stateId"
+                    ],
+                    "variable": [
+                        {
+                            "key": "stateId"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Roles - Get All",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/roles",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "roles"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Audit - Get Issue History",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/audit/issue/:issueId",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "audit",
+                        "issue",
+                        ":issueId"
+                    ],
+                    "variable": [
+                        {
+                            "key": "issueId"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "AI - Summarize Issue",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "http://localhost:4000/ai/issue/:issueId/summarize",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "4000",
+                    "path": [
+                        "ai",
+                        "issue",
+                        ":issueId",
+                        "summarize"
+                    ],
+                    "variable": [
+                        {
+                            "key": "issueId"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "access_token",
+            "value": "",
+            "description": "JWT access token"
+        }
+    ]
+}
